@@ -1,0 +1,36 @@
+name: Update YouTube Live
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yt-dlp
+      - run: |
+          echo "#EXTM3U" > live.m3u
+          echo "" >> live.m3u
+          URL1=$(yt-dlp -g "https://www.youtube.com/watch?v=-Gr6jzWUUlg" 2>/dev/null | head -n 1 || true)
+          if [ -n "$URL1" ]; then
+            echo "#EXTINF:-1,Guldur Guldur Canli" >> live.m3u
+            echo "$URL1" >> live.m3u
+          fi
+          URL2=$(yt-dlp -g "https://www.youtube.com/@guldurguldurtv/live" 2>/dev/null | head -n 1 || true)
+          if [ -n "$URL2" ]; then
+            echo "#EXTINF:-1,Guldur Guldur Kanal Canli" >> live.m3u
+            echo "$URL2" >> live.m3u
+          fi
+          cat live.m3u
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add live.m3u
+          git commit -m "update live" || exit 0
+          git push
