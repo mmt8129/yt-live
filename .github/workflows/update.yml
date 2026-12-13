@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install yt-dlp
-           - run: |
+      - run: |
           echo "#EXTM3U" > live.m3u
           echo "" >> live.m3u
           URL1=$(yt-dlp --extractor-args "youtube:player_client=android,web" -g -f "b" "https://www.youtube.com/watch?v=-Gr6jzWUUlg" 2>&1 | grep "^http" | head -n 1 || true)
