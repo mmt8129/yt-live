@@ -14,15 +14,17 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install yt-dlp
-      - run: |
+           - run: |
           echo "#EXTM3U" > live.m3u
           echo "" >> live.m3u
-          URL1=$(yt-dlp -g "https://www.youtube.com/watch?v=-Gr6jzWUUlg" 2>/dev/null | head -n 1 || true)
+          URL1=$(yt-dlp --extractor-args "youtube:player_client=android,web" -g -f "b" "https://www.youtube.com/watch?v=-Gr6jzWUUlg" 2>&1 | grep "^http" | head -n 1 || true)
+          echo "URL1=$URL1"
           if [ -n "$URL1" ]; then
             echo "#EXTINF:-1,Guldur Guldur Canli" >> live.m3u
             echo "$URL1" >> live.m3u
           fi
-          URL2=$(yt-dlp -g "https://www.youtube.com/@guldurguldurtv/live" 2>/dev/null | head -n 1 || true)
+          URL2=$(yt-dlp --extractor-args "youtube:player_client=android,web" -g -f "b" "https://www.youtube.com/@guldurguldurtv/live" 2>&1 | grep "^http" | head -n 1 || true)
+          echo "URL2=$URL2"
           if [ -n "$URL2" ]; then
             echo "#EXTINF:-1,Guldur Guldur Kanal Canli" >> live.m3u
             echo "$URL2" >> live.m3u
