@@ -23,13 +23,26 @@ with sync_playwright() as p:
         except Exception as e:
             print(name, "HATA", e)
         print(name, "bulunanlar:", found)
-        pick = ""
+                from urllib.parse import unquote
+        cleaned = []
         for u in found:
-            if hint in u.lower():
+            if "securevideotoken" in u and "Url=" in u:
+                u = unquote(u.split("Url=", 1)[1].split("&")[0])
+            if u not in cleaned:
+                cleaned.append(u)
+        print(name, "temizlenenler:", cleaned)
+        pick = ""
+        for u in cleaned:
+            if hint in u.lower() and "playlist" in u.lower():
                 pick = u
                 break
-        if not pick and found:
-            pick = found[0]
+        if not pick:
+            for u in cleaned:
+                if hint in u.lower():
+                    pick = u
+                    break
+        if not pick and cleaned:
+            pick = cleaned[0]
         results[name] = pick
         print(name, "secilen:", pick)
         page.close()
