@@ -24,7 +24,7 @@ with sync_playwright() as p:
         except Exception as e:
             print(name, "HATA", e)
         print(name, "bulunanlar:", found)
-                cleaned = []
+        cleaned = []
         for u in found:
             if "securevideotoken" in u and "Url=" in u:
                 u = unquote(u.split("Url=", 1)[1].split("&")[0])
