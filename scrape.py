@@ -6,7 +6,7 @@ CHANNELS = [
     ("NOW", "https://www.nowtv.com.tr/canli-yayin", "nowtv"),
     ("CNN Turk", "https://www.cnnturk.com/canli-yayin", "cnnturk"),
     ("【entity-ATV¦canonical_name=ATV】", "https://www.atv.com.tr/canli-yayin", "【entity-atv¦canonical_name=ATV】"),
-    ("【entity-NTV¦canonical_name=NTV】", "https://www.ntv.com.tr/canli-yayin", "【entity-ntv¦canonical_name=NTV】"),
+    ("【entity-NTV¦canonical_name=NTV】", "https://www.ntv.com.tr/canli-yayin/ntv", "【entity-ntv¦canonical_name=NTV】"),
     ("【entity-Kanal D¦canonical_name=Kanal D】", "https://www.kanald.com.tr/canli-yayin", "kanald"),
 ]
 
@@ -26,8 +26,8 @@ with sync_playwright() as p:
         print(name, "bulunanlar:", found)
         cleaned = []
         for u in found:
-            if "securevideotoken" in u and "Url=" in u:
-                u = unquote(u.split("Url=", 1)[1].split("&")[0])
+                        if "securevideotoken" in u and "url=" in u.lower():
+                u = unquote(u.lower().split("url=", 1)[1].split("&")[0])
             if u not in cleaned:
                 cleaned.append(u)
         print(name, "temizlenenler:", cleaned)
