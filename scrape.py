@@ -48,8 +48,9 @@ for name, url in CHANNELS:
     if not pick and lines:
         pick = lines[0]
 
-    results[name] = pick
+        results[name] = pick
     print(name, "secilen:", pick)
+    time.sleep(3)
 
 with open("test.json", "w", encoding="utf-8") as f:
     json.dump({"time": int(time.time()), "channels": results}, f, ensure_ascii=False, indent=2)
