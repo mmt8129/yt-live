@@ -5,6 +5,19 @@ import time
 
 CHANNELS = [
     ("Kemal Sunal Filmleri", "https://www.youtube.com/watch?v=CrB2M8gKWo0"),
+    ("Tom ve Jerry", "https://www.youtube.com/watch?v=400k2SKoeh4"),
+    ("Güldür Güldür", "https://www.youtube.com/watch?v=-Gr6jzWUUlg"),
+    ("Bizimkiler", "https://www.youtube.com/watch?v=jvC6-s5exnI"),
+    ("Yedi Numara", "https://www.youtube.com/watch?v=rS5dHYQsSxs"),
+    ("Karlı Havada Yürüyüş", "https://www.youtube.com/watch?v=VX-NePojupM"),
+    ("Yeşilçam", "https://www.youtube.com/watch?v=GQ6t0cq2n2c"),
+    ("Yeşilçam 2", "https://www.youtube.com/watch?v=ipG8LTPdR0Y"),
+    ("Yeşilçam 3", "https://www.youtube.com/watch?v=i2hNctAT7jE"),
+    ("Kemal Sunal 1", "https://www.youtube.com/watch?v=AEwNCbcVDEY"),
+    ("Ersoy Film", "https://www.youtube.com/watch?v=czyGeJT32pw"),
+    ("Belgesel", "https://www.youtube.com/watch?v=gC_YZh_OHRc"),
+    ("Aşkı Memnu", "https://www.youtube.com/watch?v=JpP13Wp1ke0"),
+    ("Yaprak Dökümü", "https://www.youtube.com/watch?v=crwxJBQKWj4"),
 ]
 
 results = {}
