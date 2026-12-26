@@ -16,7 +16,7 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-           - run: pip install -U "yt-dlp[default]" bgutil-ytdlp-pot-provider
+      - run: pip install -U "yt-dlp[default]" bgutil-ytdlp-pot-provider
       - run: docker run --name bgutil-provider -d --init -p 4416:4416 brainicism/bgutil-ytdlp-pot-provider:latest
       - name: Cookies
         env:
