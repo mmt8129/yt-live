@@ -56,7 +56,7 @@ for name, url in CHANNELS:
     if not pick and lines:
         pick = lines[0]
 
-            if not pick:
+    if not pick:
         old_url = previous.get(name, "")
         match = re.search(r"expire/(\d+)", old_url)
         if match and int(match.group(1)) > int(time.time()) + 600:
