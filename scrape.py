@@ -16,7 +16,7 @@ CHANNELS = [
     ("Yeşilçam 3", "https://www.youtube.com/watch?v=i2hNctAT7jE"),
     ("Kemal Sunal 1", "https://www.youtube.com/watch?v=AEwNCbcVDEY"),
     ("Ersoy Film", "https://www.youtube.com/watch?v=czyGeJT32pw"),
-    ("Belgesel", "https://www.youtube.com/watch?v=gC_YZh_OHRc"),
+    ("Belgesel", "https://www.youtube.com/watch?v=KqnzY0CDagc"),
     ("Aşkı Memnu", "https://www.youtube.com/watch?v=JpP13Wp1ke0"),
     ("Yaprak Dökümü", "https://www.youtube.com/watch?v=crwxJBQKWj4"),
 ]
