@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import subprocess
 import time
 
@@ -21,6 +22,13 @@ CHANNELS = [
 ]
 
 results = {}
+
+previous = {}
+try:
+    with open("test.json", encoding="utf-8") as f:
+        previous = json.load(f).get("channels", {})
+except Exception:
+    previous = {}
 
 for name, url in CHANNELS:
     cmd = [
@@ -48,7 +56,14 @@ for name, url in CHANNELS:
     if not pick and lines:
         pick = lines[0]
 
-        results[name] = pick
+            if not pick:
+        old_url = previous.get(name, "")
+        match = re.search(r"expire/(\d+)", old_url)
+        if match and int(match.group(1)) > int(time.time()) + 600:
+            pick = old_url
+            print(name, "eski link korundu")
+
+    results[name] = pick
     print(name, "secilen:", pick)
     time.sleep(3)
 
